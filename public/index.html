@@ -1,8 +1,106 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><title>MESSMATE26 | Student Portal</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/app.css"></head><body>
-<div id="auth" class="auth"><section class="visual"><div class="brand"><i>M</i> MESSMATE<span>26</span></div><div><small>NUST MESS MANAGEMENT</small><h1>Your meals.<br><em>Your choice.</em></h1><p>A simpler way to manage weekly mess meals, cancellations and meal credits.</p></div><footer>● STUDENT PORTAL　·　DEMO ENVIRONMENT</footer></section><section class="authside"><div class="authbox"><div class="brand mobile"><i>M</i> MESSMATE<span>26</span></div><small>WELCOME TO YOUR MESS PORTAL</small><h2 id="authTitle">Sign in to continue</h2><p class="muted" id="authSub">Use your MessMate26 student account.</p><form id="authForm"><div id="nameWrap" class="field hidden"><label>Full name</label><input id="name" placeholder="Your full name"></div><div class="field"><label>Student ID</label><input id="studentId" required placeholder="e.g. student.demo"></div><div class="field"><label>Password</label><input id="password" type="password" required placeholder="Enter your password"></div><p class="error" id="authError"></p><button class="primary wide" id="authSubmit">Sign in　→</button></form><p class="switch"><span id="switchLabel">New to MessMate26?</span> <button id="switchMode" type="button">Create account</button></p><div class="demo"><b>Demo student access</b><br><code>student.demo</code> / <code>messmate123</code></div><p class="disclaimer">Independent student project prototype. Not an official NUST service. Demo cancellation values are not confirmed mess policy.</p></div></section></div>
-<div id="shell" class="shell hidden"><aside class="sidebar" id="sidebar"><div class="brand"><i>M</i> MESSMATE<span>26</span></div><small class="navlabel">STUDENT WORKSPACE</small><nav><button class="nav active" data-view="overview">▦　Overview</button><button class="nav" data-view="menu">▤　Weekly menu</button><button class="nav" data-view="credits">◈　Meal credits</button><button class="nav" data-view="history">◷　Meal history</button></nav><div class="sidebottom"><div class="help"><b>✦ Need help?</b><p>For policy or refund questions, contact your mess administration.</p></div><button class="user" id="logout"><i id="sideAvatar">S</i><span><b id="sideName">Student</b><small id="sideId">Student account</small></span>↗</button></div></aside>
-<main class="main"><header><button id="mobileMenu" class="mobilemenu">☰</button><div>Student portal　/　<b id="crumb">Overview</b></div><div class="right"><span class="online">● System online</span><button id="topLogout">↗</button><i class="avatar" id="topAvatar">S</i></div></header><div class="content">
-<section class="view active" id="view-overview"><div class="heading"><div><small>MESSMATE26 · STUDENT DASHBOARD</small><h1 id="welcome">Welcome back.</h1><p>Here’s what’s happening with your mess meals this week.</p></div><button class="outline" data-goto="menu">View weekly menu →</button></div><div class="stats"><article><span>Meal credit balance　◈</span><strong id="credit">Rs. 0</strong><small>Based on eligible cancellations</small></article><article><span>Meals cancelled　↗</span><strong id="cancelled">0</strong><small>This menu week</small></article><article><span>Meals not cancelled　▤</span><strong id="remaining">21</strong><small>Across breakfast, lunch & dinner</small></article></div><div class="section"><div><h2>Your meal plan</h2><p>Manage your attendance before the cancellation cutoff.</p></div><button data-goto="menu">See all meals →</button></div><div class="next"><div><small>UP NEXT</small><h3 id="nextTitle">Your weekly meals</h3><p id="nextMeta">Choose a meal from the menu.</p></div><b id="nextStatus">● Ready to manage</b><button class="light" data-goto="menu">Manage meals →</button></div><div class="section"><div><h2>Weekly overview</h2><p>Cancelled meal snapshot for 14–20 December 2026.</p></div><label>WEEK 51 · 2026</label></div><div class="miniweek" id="miniWeek"></div><div class="notice"><b>i</b><div><strong>Demo cancellation policy</strong><p>Meals close 3 hours before their scheduled start. Each eligible cancellation adds Rs. 50 in demo credit. These are placeholders, not confirmed NUST policy.</p></div></div></section>
-<section class="view" id="view-menu"><div class="heading"><div><small>MEAL PLANNER</small><h1>Weekly menu</h1><p>Cancel a meal before its cutoff. Restore it any time before the same cutoff.</p></div><label>14–20 DEC 2026</label></div><div class="legend">● Available　 <span>● Cancelled</span>　 <i>● Cutoff passed</i></div><div class="weekmenu" id="weeklyMenu"></div><p class="footnote">Menu items are sample entries for the project demonstration. Replace them with the approved weekly mess menu.</p></section>
-<section class="view" id="view-credits"><div class="heading"><div><small>YOUR SAVINGS</small><h1>Meal credits</h1><p>Track the demo credit generated by eligible cancellations.</p></div></div><div class="creditHero"><div><small>CURRENT DEMO CREDIT</small><strong id="creditLarge">Rs. 0</strong><p>Calculated at Rs. 50 per cancelled meal.</p></div><span>◈</span></div><div class="section"><div><h2>Credit breakdown</h2><p>Illustrative amounts until approved by mess administration.</p></div></div><div class="table"><div class="tablehead"><span>MEAL</span><span>DATE</span><span>CREDIT</span></div><div id="creditRows"></div></div></section>
-<section class="view" id="view-history"><div class="heading"><div><small>YOUR ACTIVITY</small><h1>Meal history</h1><p>Your cancelled meals for this menu week.</p></div></div><div class="historyStats"><div><small>CANCELLED THIS WEEK</small><strong id="historyCount">0 meals</strong></div><div><small>DEMO CREDIT EARNED</small><strong id="historyCredit">Rs. 0</strong></div></div><div class="table"><div class="tablehead"><span>MEAL</span><span>DATE</span><span>STATUS</span></div><div id="historyRows"></div></div></section><footer>© 2026 MESSMATE26 · Student project prototype <span>Built for a smarter mess experience</span></footer></div></main></div><div id="toast" class="toast"></div><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <title>MESSMATE26 | NUST Student Mess Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="auth" class="landing">
+  <div class="authtop">
+    <section class="visual">
+      <div class="visualnav">
+        <div class="brand"><i>MM</i><span class="brandname">MESSMATE<span>26</span></span></div>
+        <nav class="landinglinks">
+          <a href="#how">How it works</a>
+          <a href="https://nust.edu.pk/" target="_blank" rel="noreferrer">NUST website ↗</a>
+        </nav>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> MADE FOR THE NUST STUDENT EXPERIENCE</div>
+        <h1>Your mess.<br><em>Your schedule.</em><br>Your choice.</h1>
+        <p>Plan your meals around your day. Manage eligible cancellations and keep track of your meal credits — all in one place.</p>
+        <a class="hero-cta" href="#authForm">Access student portal <b>→</b></a>
+      </div>
+      <div class="hero-bottom">
+        <span>H-12 CAMPUS · ISLAMABAD</span>
+        <a href="https://commons.wikimedia.org/wiki/File:Nust_h12.jpg" target="_blank" rel="noreferrer">Campus photo: Saarahmmad · CC BY-SA 4.0</a>
+      </div>
+    </section>
+    <section class="authside">
+      <div class="authbox">
+        <div class="brand mobile"><i>MM</i><span class="brandname">MESSMATE<span>26</span></span></div>
+        <div class="form-kicker">STUDENT ACCESS</div>
+        <h2 id="authTitle">Welcome back.</h2>
+        <p class="muted" id="authSub">Sign in to manage your weekly mess meals.</p>
+        <form id="authForm">
+          <div id="nameWrap" class="field hidden"><label>Full name</label><input id="name" placeholder="Your full name"></div>
+          <div class="field"><label>Student ID</label><input id="studentId" required placeholder="e.g. student.demo"></div>
+          <div class="field"><label>Password</label><input id="password" type="password" required placeholder="Enter your password"></div>
+          <p class="error" id="authError"></p>
+          <button class="primary wide" id="authSubmit">Sign in <span>→</span></button>
+        </form>
+        <p class="switch"><span id="switchLabel">New to MessMate26?</span> <button id="switchMode" type="button">Create account</button></p>
+        <div class="demo"><div class="demo-icon">✓</div><div><b>Try the demo account</b><br><code>student.demo</code> / <code>messmate123</code></div></div>
+        <p class="disclaimer">Independent student project prototype. Not an official NUST service. Demo cancellation values are illustrative and are not confirmed mess policy.</p>
+      </div>
+    </section>
+  </div>
+  <section class="how" id="how">
+    <div class="how-intro"><span>BUILT AROUND STUDENT ROUTINES</span><h2>A simpler way to manage mess meals.</h2><p>Three simple steps. Less guesswork around your weekly meal plan.</p></div>
+    <div class="how-grid">
+      <article><div class="step-no">01</div><div class="step-icon">▦</div><h3>Check your menu</h3><p>See breakfast, lunch and dinner for the week in one clear view.</p></article>
+      <article><div class="step-no">02</div><div class="step-icon">↗</div><h3>Cancel in time</h3><p>Mark a meal off before the configured cancellation cutoff.</p></article>
+      <article><div class="step-no">03</div><div class="step-icon">◈</div><h3>Track your credits</h3><p>Review eligible cancellations and your illustrative meal-credit balance.</p></article>
+    </div>
+    <div class="landing-foot"><span>MESSMATE26 · STUDENT PROJECT</span><span>Designed for a smarter campus mess experience</span></div>
+  </section>
+</div>
+
+<div id="shell" class="shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><i>MM</i><span class="brandname">MESSMATE<span>26</span></span></div>
+    <small class="navlabel">STUDENT WORKSPACE</small>
+    <nav>
+      <button class="nav active" data-view="overview">▦　Overview</button>
+      <button class="nav" data-view="menu">▤　Weekly menu</button>
+      <button class="nav" data-view="credits">◈　Meal credits</button>
+      <button class="nav" data-view="history">◷　Meal history</button>
+    </nav>
+    <div class="sidebottom">
+      <div class="help"><b>✦ Need help?</b><p>For policy or refund questions, contact your mess administration.</p></div>
+      <button class="user" id="logout"><i id="sideAvatar">S</i><span><b id="sideName">Student</b><small id="sideId">Student account</small></span>↗</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header><button id="mobileMenu" class="mobilemenu">☰</button><div>MESSMATE26　/　<b id="crumb">Overview</b></div><div class="right"><span class="online">● System online</span><button id="topLogout">↗</button><i class="avatar" id="topAvatar">S</i></div></header>
+    <div class="content">
+      <section class="view active" id="view-overview">
+        <div class="heading"><div><small>YOUR STUDENT DASHBOARD</small><h1 id="welcome">Welcome back.</h1><p>Here’s what’s happening with your mess meals this week.</p></div><button class="outline" data-goto="menu">View weekly menu →</button></div>
+        <div class="stats">
+          <article class="stat"><span>Meal credit balance　◈</span><strong id="credit">Rs. 0</strong><small>Based on eligible cancellations</small></article>
+          <article class="stat"><span>Meals cancelled　↗</span><strong id="cancelled">0</strong><small>This menu week</small></article>
+          <article class="stat"><span>Meals not cancelled　▤</span><strong id="remaining">21</strong><small>Across breakfast, lunch & dinner</small></article>
+        </div>
+        <div class="section"><div><h2>Your meal plan</h2><p>Manage your attendance before the cancellation cutoff.</p></div><button data-goto="menu">See all meals →</button></div>
+        <div class="next"><div><small>UP NEXT</small><h3 id="nextTitle">Your weekly meals</h3><p id="nextMeta">Choose a meal from the menu.</p></div><b id="nextStatus">● Ready to manage</b><button class="light" data-goto="menu">Manage meals →</button></div>
+        <div class="section"><div><h2>Weekly overview</h2><p>Cancelled meal snapshot for 14–20 December 2026.</p></div><label>WEEK 51 · 2026</label></div>
+        <div class="miniweek" id="miniWeek"></div>
+        <div class="notice"><b>i</b><div><strong>Demo cancellation policy</strong><p>Meals close 3 hours before their scheduled start. Each eligible cancellation adds Rs. 50 in demo credit. These are placeholders, not confirmed NUST policy.</p></div></div>
+      </section>
+      <section class="view" id="view-menu"><div class="heading"><div><small>MEAL PLANNER</small><h1>Weekly menu</h1><p>Cancel a meal before its cutoff. Restore it any time before the same cutoff.</p></div><label>14–20 DEC 2026</label></div><div class="legend">● Available　 <span>● Cancelled</span>　 <i>● Cutoff passed</i></div><div class="weekmenu" id="weeklyMenu"></div><p class="footnote">Menu items are sample entries for the project demonstration. Replace them with the approved weekly mess menu.</p></section>
+      <section class="view" id="view-credits"><div class="heading"><div><small>YOUR SAVINGS</small><h1>Meal credits</h1><p>Track the demo credit generated by eligible cancellations.</p></div></div><div class="creditHero"><div><small>CURRENT DEMO CREDIT</small><strong id="creditLarge">Rs. 0</strong><p>Calculated at Rs. 50 per cancelled meal.</p></div><span>◈</span></div><div class="section"><div><h2>Credit breakdown</h2><p>Illustrative amounts until approved by mess administration.</p></div></div><div class="table"><div class="tablehead"><span>MEAL</span><span>DATE</span><span>CREDIT</span></div><div id="creditRows"></div></div></section>
+      <section class="view" id="view-history"><div class="heading"><div><small>YOUR ACTIVITY</small><h1>Meal history</h1><p>Your cancelled meals for this menu week.</p></div></div><div class="historyStats"><div><small>CANCELLED THIS WEEK</small><strong id="historyCount">0 meals</strong></div><div><small>DEMO CREDIT EARNED</small><strong id="historyCredit">Rs. 0</strong></div></div><div class="table"><div class="tablehead"><span>MEAL</span><span>DATE</span><span>STATUS</span></div><div id="historyRows"></div></div></section>
+      <footer>© 2026 MESSMATE26 · Independent student project prototype <span>Built for a smarter mess experience</span></footer>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
