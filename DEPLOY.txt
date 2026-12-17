@@ -1,0 +1,17 @@
+PUT MESSLINK ONLINE (Render, free)
+==================================
+1. Create a free account at github.com and make a new repository called messlink.
+   Upload ALL files from this folder (main.cpp, sqlite3.c, sqlite3.h, httplib.h,
+   Dockerfile, public folder). Use "Add file > Upload files" on the GitHub page.
+2. Create a free account at render.com (sign in with GitHub).
+3. Click New > Web Service > select your messlink repository.
+4. Language: Docker. Instance type: Free. Click Create Web Service.
+5. Wait about 5 to 10 minutes for the first build. Render gives you a public
+   link like https://messlink-xxxx.onrender.com. Share that link.
+
+LIMITS OF THE FREE PLAN
+- The site sleeps after about 15 minutes with no visitors. The first visit
+  after that takes about a minute to wake up.
+- The free plan does not keep files between restarts, so messlink.db resets
+  to the demo accounts. For permanent data you need a paid disk or a hosted
+  database (we can add that in a later stage).
