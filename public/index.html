@@ -5,329 +5,783 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102b50">
-  <title>MESSMATE26 | Student Mess Portal</title>
+  <meta name="description" content="MESSMATE26 - Smart University Mess Management">
+  <title>MESSMATE26 | Mess Management Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="app.css">
 </head>
 
 <body>
 
-  <!-- LOGIN PAGE -->
+  <!-- ================= LOGIN PAGE ================= -->
+
   <section id="auth" class="auth-page">
     <div class="auth-overlay"></div>
 
-    <header class="auth-brand">
-      <div class="brand-logo">M</div>
+    <div class="auth-brand">
+      <div class="brand-mark">M</div>
       <div>
         <h2>MESSMATE<span>26</span></h2>
-        <p>CAMPUS MEALS, SIMPLIFIED</p>
+        <p>SMART CAMPUS DINING</p>
       </div>
-    </header>
+    </div>
 
-    <main class="login-container">
-      <div class="login-card">
-        <h1>MESSMATE26</h1>
-        <p class="login-subtitle">Student Mess Management Portal</p>
+    <div class="auth-content">
+      <div class="auth-card">
+
+        <div class="auth-card-top">
+          <div class="auth-icon">M</div>
+          <span class="auth-tag">UNIVERSITY MESS PORTAL</span>
+        </div>
+
+        <h1>Welcome back.</h1>
+        <p class="auth-subtitle">
+          Sign in to manage your campus dining experience.
+        </p>
 
         <form id="authForm">
-          <label for="studentId">Student / Admin ID</label>
-          <input type="text" id="studentId"
-                 placeholder="Enter your ID" required>
+          <div class="form-group">
+            <label for="studentId">ACCOUNT ID</label>
+            <input
+              type="text"
+              id="studentId"
+              placeholder="Enter your account ID"
+              autocomplete="username"
+              required
+            >
+          </div>
 
-          <label for="password">Password</label>
-          <input type="password" id="password"
-                 placeholder="Enter your password" required>
+          <div class="form-group">
+            <label for="password">PASSWORD</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
 
           <p id="authError" class="error-message"></p>
 
-          <button type="submit" class="primary-btn">
-            SIGN IN
+          <button type="submit" class="primary-btn auth-submit">
+            Sign In <span>→</span>
           </button>
         </form>
 
-        <p class="login-note">
-          Don't have an account? Contact your mess administrator.
-        </p>
+        <div class="auth-footer">
+          <span>SECURE ACCESS</span>
+          <span>MESSMATE26 © 2026</span>
+        </div>
       </div>
-    </main>
+    </div>
 
-    <footer class="auth-footer">
-      © 2026 MESSMATE26 | Student Project
-    </footer>
+    <div class="auth-bottom">
+      <span>SMART DINING. SIMPLIFIED.</span>
+      <span>UNIVERSITY MESS MANAGEMENT SYSTEM</span>
+    </div>
   </section>
 
-  <!-- MAIN APPLICATION -->
+
+  <!-- ================= APPLICATION ================= -->
+
   <div id="shell" class="app-shell hidden">
 
     <!-- SIDEBAR -->
-    <aside id="sidebar" class="sidebar">
+
+    <aside class="sidebar" id="sidebar">
 
       <div class="sidebar-brand">
-        MESSMATE<span>26</span>
-      </div>
-
-      <div class="sidebar-user">
-        <div class="user-avatar" id="sideAvatar">M</div>
-        <div>
-          <strong id="sideName">User</strong>
-          <small id="sideId">Account ID</small>
+        <div class="brand-mark">M</div>
+        <div class="brand-text">
+          <h2>MESSMATE<span>26</span></h2>
+          <p>DINING MANAGEMENT</p>
         </div>
       </div>
 
-      <p class="nav-heading" id="navLabel">STUDENT WORKSPACE</p>
+      <div class="sidebar-profile">
+        <div class="profile-avatar" id="sideAvatar">M</div>
+        <div class="profile-info">
+          <strong id="sideName">User</strong>
+          <span id="sideId">Account ID</span>
+        </div>
+      </div>
 
       <!-- STUDENT NAVIGATION -->
+
       <nav id="studentNav" class="sidebar-nav">
-        <button class="nav active" data-view="overview">
-          Overview
+
+        <p class="nav-heading">STUDENT PORTAL</p>
+
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon">▦</span>
+          <span>Overview</span>
         </button>
-        <button class="nav" data-view="menu">
-          Weekly Menu
+
+        <button class="nav-item" data-view="menu">
+          <span class="nav-icon">☷</span>
+          <span>Weekly Menu</span>
         </button>
-        <button class="nav" data-view="credits">
-          Meal Credits
+
+        <button class="nav-item" data-view="credits">
+          <span class="nav-icon">◈</span>
+          <span>Meal Credits</span>
         </button>
-        <button class="nav" data-view="history">
-          Meal History
+
+        <button class="nav-item" data-view="history">
+          <span class="nav-icon">◷</span>
+          <span>Meal History</span>
         </button>
+
       </nav>
+
 
       <!-- ADMIN NAVIGATION -->
+
       <nav id="adminNav" class="sidebar-nav hidden">
-        <button class="nav active" data-admin-view="admin">
-          Admin Dashboard
+
+        <p class="nav-heading">ADMINISTRATION</p>
+
+        <button class="nav-item active" data-view="admin">
+          <span class="nav-icon">▦</span>
+          <span>Dashboard</span>
         </button>
-        <button class="nav" data-admin-view="admin-students">
-          Create Student
+
+        <button class="nav-item" data-view="admin-students">
+          <span class="nav-icon">♙</span>
+          <span>Student Management</span>
         </button>
+
+        <p class="nav-heading">MESS OPERATIONS</p>
+
+        <button class="nav-item" data-view="admin-menu">
+          <span class="nav-icon">☷</span>
+          <span>Menu Management</span>
+          <span class="nav-soon">NEW</span>
+        </button>
+
+        <button class="nav-item" data-view="admin-activity">
+          <span class="nav-icon">◷</span>
+          <span>Meal Activity</span>
+        </button>
+
+        <p class="nav-heading">INSIGHTS & CONTROL</p>
+
+        <button class="nav-item" data-view="admin-finance">
+          <span class="nav-icon">◈</span>
+          <span>Finance & Refunds</span>
+          <span class="nav-soon">NEW</span>
+        </button>
+
+        <button class="nav-item" data-view="admin-reports">
+          <span class="nav-icon">▤</span>
+          <span>Reports & Analytics</span>
+          <span class="nav-soon">NEW</span>
+        </button>
+
+        <button class="nav-item" data-view="admin-settings">
+          <span class="nav-icon">⚙</span>
+          <span>System Settings</span>
+        </button>
+
       </nav>
 
+
       <div class="sidebar-bottom">
+        <div class="sidebar-status">
+          <span class="status-dot"></span>
+          System Online
+        </div>
+
         <button id="logout" class="logout-btn">
-          Logout
+          <span>↪</span> Sign Out
         </button>
       </div>
+
     </aside>
 
-    <!-- MAIN AREA -->
+
+    <!-- MAIN CONTENT -->
+
     <main class="main-content">
 
+      <!-- TOP HEADER -->
+
       <header class="topbar">
-        <div>
-          <p class="breadcrumb" id="crumb">Overview</p>
-          <h2 id="pageTitle">Dashboard</h2>
-        </div>
 
-        <div class="topbar-user">
-          <div class="user-avatar" id="topAvatar">M</div>
-          <span id="headerName">User</span>
-          <button id="topLogout" class="secondary-btn">Logout</button>
-        </div>
-      </header>
-
-      <!-- STUDENT OVERVIEW -->
-      <section id="view-overview" class="view active">
-
-        <div class="welcome-banner">
-          <p>STUDENT DASHBOARD</p>
-          <h1 id="welcome">Welcome back!</h1>
-          <p>Manage your weekly meals and mess credits.</p>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <h3>Available Meal Credits</h3>
-            <p id="credit">Rs. 0</p>
+        <div class="topbar-left">
+          <div class="breadcrumb">
+            <span>MESSMATE26</span>
+            <span class="breadcrumb-divider">/</span>
+            <span id="crumb">Overview</span>
           </div>
 
-          <div class="stat-card">
-            <h3>Cancelled Meals</h3>
-            <p id="cancelled">0 meals</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="header-date" id="headerDate">
+            CAMPUS DINING PORTAL
           </div>
 
-          <div class="stat-card">
-            <h3>Remaining Meals</h3>
-            <p id="remaining">21</p>
-          </div>
-        </div>
-
-        <div class="content-card">
-          <div class="section-heading">
-            <h3>Weekly Meal Snapshot</h3>
-            <span id="weekNumber"></span>
+          <div class="top-user">
+            <div class="top-avatar" id="topAvatar">M</div>
+            <div>
+              <strong id="headerName">User</strong>
+              <span id="navLabel">Student</span>
+            </div>
           </div>
 
-          <p id="weekLabel"></p>
-          <div id="miniWeek" class="mini-week"></div>
-          <p id="miniWeekCaption"></p>
-        </div>
-
-        <div class="content-card">
-          <h3>Next Upcoming Meal</h3>
-          <h2 id="nextTitle">Loading...</h2>
-          <p id="nextMeta"></p>
-          <p id="nextStatus"></p>
-        </div>
-
-      </section>
-
-      <!-- WEEKLY MENU -->
-      <section id="view-menu" class="view">
-
-        <div class="welcome-banner">
-          <h1>Weekly Menu</h1>
-          <p>Cancel eligible meals before the three-hour cutoff.</p>
-        </div>
-
-        <div class="content-card">
-          <div class="section-heading">
-            <h3>Menu Schedule</h3>
-            <span id="menuWeekLabel"></span>
-          </div>
-
-          <div id="weeklyMenu"></div>
-        </div>
-
-      </section>
-
-      <!-- MEAL CREDITS -->
-      <section id="view-credits" class="view">
-
-        <div class="welcome-banner">
-          <h1>Meal Credits</h1>
-          <p>Your credits from cancelled meals.</p>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <h3>Total Available Credits</h3>
-            <p id="creditLarge">Rs. 0</p>
-          </div>
-
-          <div class="stat-card">
-            <h3>Cancelled Meals</h3>
-            <p id="historyCount">0 meals</p>
-          </div>
-        </div>
-
-        <div class="content-card">
-          <h3>Credit Details</h3>
-          <p id="historyCredit">Rs. 0</p>
-          <div id="creditRows"></div>
-        </div>
-
-      </section>
-
-      <!-- MEAL HISTORY -->
-      <section id="view-history" class="view">
-
-        <div class="welcome-banner">
-          <h1>Meal History</h1>
-          <p>Your cancelled meals for the current menu week.</p>
-        </div>
-
-        <div class="content-card">
-          <div class="section-heading">
-            <h3>Cancellation Records</h3>
-          </div>
-
-          <div id="historyRows"></div>
-        </div>
-
-      </section>
-
-      <!-- ADMIN DASHBOARD -->
-      <section id="view-admin" class="view">
-
-        <div class="admin-banner">
-          <p>ADMIN WORKSPACE</p>
-          <h1>Welcome, Administrator</h1>
-          <p>Manage student accounts for MESSMATE26.</p>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <h3>Account Role</h3>
-            <p>Administrator</p>
-          </div>
-
-          <div class="stat-card">
-            <h3>Account ID</h3>
-            <p id="adminAccountId">Admin</p>
-          </div>
-        </div>
-
-        <div class="content-card">
-          <h3>Student Account Management</h3>
-          <p>Create student login credentials and share them privately.</p>
-
-          <button class="primary-btn"
-                  data-admin-goto="admin-students">
-            CREATE STUDENT ACCOUNT
+          <button id="topLogout" class="top-logout" title="Sign out">
+            ↪
           </button>
         </div>
 
-      </section>
+      </header>
 
-      <!-- ADMIN CREATE STUDENT -->
-      <section id="view-admin-students" class="view">
+
+      <!-- ================= STUDENT OVERVIEW ================= -->
+
+      <section id="view-overview" class="view">
 
         <div class="welcome-banner">
-          <h1>Create Student Account</h1>
-          <p>Only administrators can create student accounts.</p>
+          <div>
+            <span class="eyebrow">YOUR CAMPUS DINING SPACE</span>
+            <h2>Welcome back, <span id="welcome">Student</span>.</h2>
+            <p>Here's your mess activity and meal overview.</p>
+          </div>
+
+          <div class="welcome-decoration">M</div>
         </div>
 
-        <div class="content-card">
+
+        <div class="section-heading">
+          <div>
+            <h2>Your Overview</h2>
+            <p>A quick look at your current meal account.</p>
+          </div>
+        </div>
+
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>AVAILABLE CREDITS</span>
+              <span class="stat-icon">◈</span>
+            </div>
+            <h2 id="credit">Rs. 0</h2>
+            <p>Your available meal credits</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>CANCELLED MEALS</span>
+              <span class="stat-icon">↗</span>
+            </div>
+            <h2 id="cancelled">0</h2>
+            <p>Meals cancelled this week</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>REMAINING MEALS</span>
+              <span class="stat-icon">☷</span>
+            </div>
+            <h2 id="remaining">0</h2>
+            <p>Meals available in your schedule</p>
+          </article>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+          <article class="panel week-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Weekly Snapshot</h3>
+                <p id="weekLabel">Your weekly dining schedule</p>
+              </div>
+              <span id="weekNumber" class="panel-badge">THIS WEEK</span>
+            </div>
+
+            <div id="miniWeek" class="mini-week"></div>
+            <p id="miniWeekCaption" class="panel-caption"></p>
+          </article>
+
+
+          <article class="panel next-meal-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Next Meal</h3>
+                <p>Your upcoming dining session</p>
+              </div>
+              <span class="panel-icon">🍽</span>
+            </div>
+
+            <div class="next-meal-content">
+              <h2 id="nextTitle">Loading...</h2>
+              <p id="nextMeta">Your next meal information</p>
+              <div id="nextStatus" class="meal-status">Scheduled</div>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= WEEKLY MENU ================= -->
+
+      <section id="view-menu" class="view hidden">
+
+        <div class="page-intro">
+          <span class="eyebrow">PLAN YOUR WEEK</span>
+          <h2>Weekly Menu</h2>
+          <p>Explore the meals planned for your week.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>This Week's Menu</h3>
+              <p id="menuWeekLabel">Weekly meal schedule</p>
+            </div>
+            <span class="panel-badge">WEEKLY PLAN</span>
+          </div>
+
+          <div id="weeklyMenu" class="weekly-menu"></div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= STUDENT CREDITS ================= -->
+
+      <section id="view-credits" class="view hidden">
+
+        <div class="page-intro">
+          <span class="eyebrow">YOUR ACCOUNT</span>
+          <h2>Meal Credits</h2>
+          <p>Track your available cancellation credits.</p>
+        </div>
+
+        <div class="credit-highlight">
+          <span>AVAILABLE MEAL CREDITS</span>
+          <h1 id="creditLarge">Rs. 0</h1>
+          <p>Estimated credits from eligible cancelled meals.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Credit History</h3>
+              <p>Your meal cancellation records.</p>
+            </div>
+          </div>
+
+          <div id="creditRows" class="table-container"></div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= STUDENT HISTORY ================= -->
+
+      <section id="view-history" class="view hidden">
+
+        <div class="page-intro">
+          <span class="eyebrow">YOUR ACTIVITY</span>
+          <h2>Meal History</h2>
+          <p>Review your previous meal activity.</p>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>TOTAL RECORDS</span>
+              <span class="stat-icon">◷</span>
+            </div>
+            <h2 id="historyCount">0</h2>
+            <p>Your cancellation records</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>TOTAL CREDITS</span>
+              <span class="stat-icon">◈</span>
+            </div>
+            <h2 id="historyCredit">Rs. 0</h2>
+            <p>Estimated cancellation credits</p>
+          </article>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Activity Records</h3>
+              <p>Your recent meal activity.</p>
+            </div>
+          </div>
+
+          <div id="historyRows" class="table-container"></div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= ADMIN DASHBOARD ================= -->
+
+      <section id="view-admin" class="view hidden">
+
+        <div class="welcome-banner admin-banner">
+          <div>
+            <span class="eyebrow">ADMINISTRATION CONTROL CENTER</span>
+            <h2>Mess Management Dashboard</h2>
+            <p>Monitor students, meal activity and campus dining operations.</p>
+          </div>
+          <div class="welcome-decoration">A</div>
+        </div>
+
+
+        <div class="section-heading">
+          <div>
+            <h2>System Overview</h2>
+            <p>Live information from your mess management system.</p>
+          </div>
+          <span class="panel-badge">ADMINISTRATOR</span>
+        </div>
+
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>TOTAL STUDENTS</span>
+              <span class="stat-icon">♙</span>
+            </div>
+            <h2 id="adminTotalStudents">0</h2>
+            <p>Registered student accounts</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>CANCELLED MEALS</span>
+              <span class="stat-icon">↗</span>
+            </div>
+            <h2 id="adminCancelledMeals">0</h2>
+            <p>Recorded meal cancellations</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>TOTAL REFUNDS</span>
+              <span class="stat-icon">◈</span>
+            </div>
+            <h2 id="adminTotalRefund">Rs. 0</h2>
+            <p>Estimated cancellation credits</p>
+          </article>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Quick Actions</h3>
+                <p>Manage your mess operations.</p>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="action-card" data-view="admin-students">
+                <span class="action-icon">♙</span>
+                <strong>Manage Students</strong>
+                <small>View and manage accounts</small>
+              </button>
+
+              <button class="action-card" data-view="admin-activity">
+                <span class="action-icon">◷</span>
+                <strong>Meal Activity</strong>
+                <small>Review cancellation records</small>
+              </button>
+
+              <button class="action-card" data-view="admin-menu">
+                <span class="action-icon">☷</span>
+                <strong>Manage Menu</strong>
+                <small>Meal planning workspace</small>
+              </button>
+
+              <button class="action-card" data-view="admin-reports">
+                <span class="action-icon">▤</span>
+                <strong>View Reports</strong>
+                <small>System insights and reports</small>
+              </button>
+            </div>
+          </article>
+
+
+          <article class="panel admin-summary">
+            <div class="panel-heading">
+              <div>
+                <h3>System Status</h3>
+                <p>Application status overview.</p>
+              </div>
+            </div>
+
+            <div class="system-status-row">
+              <span>Application</span>
+              <strong><i class="status-dot"></i> Online</strong>
+            </div>
+
+            <div class="system-status-row">
+              <span>Account Management</span>
+              <strong>Available</strong>
+            </div>
+
+            <div class="system-status-row">
+              <span>Meal Cancellation</span>
+              <strong>Available</strong>
+            </div>
+
+            <div class="system-status-row">
+              <span>Database</span>
+              <strong>Connected</strong>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= STUDENT MANAGEMENT ================= -->
+
+      <section id="view-admin-students" class="view hidden">
+
+        <div class="page-intro">
+          <span class="eyebrow">ACCOUNT ADMINISTRATION</span>
+          <h2>Student Management</h2>
+          <p>Create and manage student accounts from one place.</p>
+        </div>
+
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Create Student Account</h3>
+              <p>Register a new student in the mess system.</p>
+            </div>
+            <span class="panel-badge">NEW ACCOUNT</span>
+          </div>
+
           <form id="createStudentForm" class="admin-form">
 
-            <div class="form-group">
-              <label for="newStudentId">Student ID</label>
-              <input type="text"
-                     id="newStudentId"
-                     placeholder="Example: 2026-NUST-001"
-                     required>
-            </div>
+            <div class="form-grid">
 
-            <div class="form-group">
-              <label for="newStudentName">Student Name</label>
-              <input type="text"
-                     id="newStudentName"
-                     placeholder="Enter full name"
-                     required>
-            </div>
+              <div class="form-group">
+                <label for="newStudentId">STUDENT ID</label>
+                <input
+                  type="text"
+                  id="newStudentId"
+                  placeholder="e.g. 2026-BCS-001"
+                  required
+                >
+              </div>
 
-            <div class="form-group">
-              <label for="newStudentPassword">Temporary Password</label>
-              <input type="password"
-                     id="newStudentPassword"
-                     placeholder="Minimum 8 characters"
-                     minlength="8"
-                     required>
+              <div class="form-group">
+                <label for="newStudentName">FULL NAME</label>
+                <input
+                  type="text"
+                  id="newStudentName"
+                  placeholder="Enter student name"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="newStudentPassword">INITIAL PASSWORD</label>
+                <input
+                  type="password"
+                  id="newStudentPassword"
+                  placeholder="Minimum 8 characters"
+                  minlength="8"
+                  required
+                >
+              </div>
+
             </div>
 
             <p id="adminError" class="error-message"></p>
-
-            <p id="adminSuccess"
-               class="form-message hidden"></p>
+            <p id="adminSuccess" class="success-message"></p>
 
             <button type="submit" class="primary-btn">
-              CREATE STUDENT
+              Create Student Account <span>→</span>
             </button>
 
           </form>
         </div>
 
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Registered Students</h3>
+              <p>Manage existing student accounts.</p>
+            </div>
+
+            <span class="panel-badge">STUDENT RECORDS</span>
+          </div>
+
+          <div id="adminStudentsRows" class="table-container">
+            <p class="empty">Student records will appear here.</p>
+          </div>
+        </div>
+
       </section>
 
+
+      <!-- ================= MEAL ACTIVITY ================= -->
+
+      <section id="view-admin-activity" class="view hidden">
+
+        <div class="page-intro">
+          <span class="eyebrow">MESS OPERATIONS</span>
+          <h2>Meal Activity</h2>
+          <p>Monitor student meal cancellations and estimated credits.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Cancellation Activity</h3>
+              <p>Recorded student meal cancellation details.</p>
+            </div>
+            <span class="panel-badge">ACTIVITY LOG</span>
+          </div>
+
+          <div id="adminActivityRows" class="table-container">
+            <p class="empty">Meal activity will appear here.</p>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ================= MENU MANAGEMENT ================= -->
+
+      <section id="view-admin-menu" class="view hidden">
+
+        <div class="page-intro">
+          <span class="eyebrow">MEAL PLANNING</span>
+          <h2>Menu Management</h2>
+          <p>Manage the weekly breakfast, lunch and dinner schedule.</p>
+        </div>
+
+        <div class="panel coming-soon-panel">
+          <div class="coming-soon-icon">☷</div>
+          <h3>Menu Management Workspace</h3>
+          <p>
+            This module is reserved for adding, editing and publishing
+            weekly meal menus.
+          </p>
+          <span class="panel-badge">NEXT DEVELOPMENT MODULE</span>
+        </div>
+
+      </section>
+
+
+      <!-- ================= FINANCE ================= -->
+
+      <section id="view-admin-finance" class="view hidden">
+
+        <div class="page-intro">
+          <span class="eyebrow">FINANCIAL OVERVIEW</span>
+          <h2>Finance & Refunds</h2>
+          <p>Review estimated cancellation credits and financial summaries.</p>
+        </div>
+
+        <div class="panel coming-soon-panel">
+          <div class="coming-soon-icon">◈</div>
+          <h3>Finance Workspace</h3>
+          <p>
+            This module will provide detailed credit reports,
+            refund summaries and financial records.
+          </p>
+          <span class="panel-badge">NEXT DEVELOPMENT MODULE</span>
+        </div>
+
+      </section>
+
+
+      <!-- ================= REPORTS ================= -->
+
+      <section id="view-admin-reports" class="view hidden">
+
+        <div class="page-intro">
+          <span class="eyebrow">DATA & INSIGHTS</span>
+          <h2>Reports & Analytics</h2>
+          <p>Understand student dining patterns and system activity.</p>
+        </div>
+
+        <div class="panel coming-soon-panel">
+          <div class="coming-soon-icon">▤</div>
+          <h3>Analytics Workspace</h3>
+          <p>
+            This module will provide meal usage statistics,
+            student activity reports and downloadable summaries.
+          </p>
+          <span class="panel-badge">NEXT DEVELOPMENT MODULE</span>
+        </div>
+
+      </section>
+
+
+      <!-- ================= SETTINGS ================= -->
+
+      <section id="view-admin-settings" class="view hidden">
+
+        <div class="page-intro">
+          <span class="eyebrow">SYSTEM CONFIGURATION</span>
+          <h2>System Settings</h2>
+          <p>Centralized configuration for MESSMATE26.</p>
+        </div>
+
+        <div class="panel coming-soon-panel">
+          <div class="coming-soon-icon">⚙</div>
+          <h3>System Settings Workspace</h3>
+          <p>
+            This module will provide configurable meal prices,
+            cancellation rules and system preferences.
+          </p>
+          <span class="panel-badge">NEXT DEVELOPMENT MODULE</span>
+        </div>
+
+      </section>
+
+
+      <!-- ================= FOOTER ================= -->
+
       <footer class="app-footer">
-        © 2026 MESSMATE26 | Student Mess Management System
+        <span>MESSMATE26</span>
+        <span>SMART CAMPUS DINING MANAGEMENT</span>
       </footer>
 
     </main>
+
   </div>
 
+
   <!-- NOTIFICATION -->
+
   <div id="toast" class="toast"></div>
 
   <script src="app.js"></script>
+
 </body>
 </html>
