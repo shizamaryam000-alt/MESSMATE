@@ -224,3 +224,22 @@ button{cursor:pointer}
 #auth .qalam-page-caption{color:#fff;text-shadow:0 2px 8px #000}
 .admin-row{grid-template-columns:1fr 1fr 1fr;align-items:center}.admin-actions{display:flex;justify-content:flex-end;gap:8px}.admin-actions button{border:1px solid #cbd9e5;background:#edf5fb;color:#155f98;border-radius:4px;padding:7px 9px;font-size:11px;font-weight:700}.admin-actions button.danger{background:#fff1f1;border-color:#efcaca;color:#a23e3e}.admin-row small{display:block;color:#82909d;font-size:11px}.menu-editor{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}.menu-editor .field:last-of-type{grid-column:1/-1}.menu-editor input,.menu-editor select{height:44px;width:100%;padding:0 12px;border:1px solid #cfd6de;border-radius:4px;background:#fff}.menu-editor .primary{border:0;border-radius:4px;background:#1768a8;color:#fff;padding:12px 18px;font-weight:700;justify-self:start}
 @media(max-width:760px){#auth.landing{background-attachment:scroll}.admin-row{grid-template-columns:1fr;gap:5px}.admin-actions{justify-content:flex-start}.menu-editor{grid-template-columns:1fr}.menu-editor .field:last-of-type{grid-column:auto}}
+/* MESSMATE26 — Selected NUST Main Office photograph */
+
+.campus-hero {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(9, 38, 67, 0.08) 10%,
+            rgba(8, 34, 61, 0.78) 100%
+        ),
+        url("https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format%3Dwebp%2Cw%3D1200/QwRY54Li1HMwD7oNfp0AYAHYlAqyjPE0n75EIwENCK");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.campus-hero-photo {
+    display: none;
+}
