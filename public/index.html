@@ -1,51 +1,333 @@
 
-<section id="auth" class="auth-page">
-  <div class="auth-overlay"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>MESSMATE26 | Student Mess Portal</title>
+  <link rel="stylesheet" href="app.css">
+</head>
 
-  <header class="auth-brand">
-    <div class="brand-logo">M</div>
-    <div>
-      <h2>MESSMATE<span>26</span></h2>
-      <p>CAMPUS MEALS, SIMPLIFIED</p>
-    </div>
-  </header>
+<body>
 
-  <main class="login-container">
-    <div class="login-card">
-      <h1>MESSMATE26</h1>
-      <p class="login-subtitle">Student Mess Management Portal</p>
+  <!-- LOGIN PAGE -->
+  <section id="auth" class="auth-page">
+    <div class="auth-overlay"></div>
 
-      <form id="authForm">
-        <label for="studentId">Student / Admin ID</label>
-        <input
-          type="text"
-          id="studentId"
-          placeholder="Enter your ID"
-          required
-        >
+    <header class="auth-brand">
+      <div class="brand-logo">M</div>
+      <div>
+        <h2>MESSMATE<span>26</span></h2>
+        <p>CAMPUS MEALS, SIMPLIFIED</p>
+      </div>
+    </header>
 
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="Enter your password"
-          required
-        >
+    <main class="login-container">
+      <div class="login-card">
+        <h1>MESSMATE26</h1>
+        <p class="login-subtitle">Student Mess Management Portal</p>
 
-        <p id="authError" class="error-message"></p>
+        <form id="authForm">
+          <label for="studentId">Student / Admin ID</label>
+          <input type="text" id="studentId"
+                 placeholder="Enter your ID" required>
 
-        <button type="submit" class="primary-btn">
-          SIGN IN
+          <label for="password">Password</label>
+          <input type="password" id="password"
+                 placeholder="Enter your password" required>
+
+          <p id="authError" class="error-message"></p>
+
+          <button type="submit" class="primary-btn">
+            SIGN IN
+          </button>
+        </form>
+
+        <p class="login-note">
+          Don't have an account? Contact your mess administrator.
+        </p>
+      </div>
+    </main>
+
+    <footer class="auth-footer">
+      © 2026 MESSMATE26 | Student Project
+    </footer>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <div id="shell" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+
+      <div class="sidebar-brand">
+        MESSMATE<span>26</span>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sideAvatar">M</div>
+        <div>
+          <strong id="sideName">User</strong>
+          <small id="sideId">Account ID</small>
+        </div>
+      </div>
+
+      <p class="nav-heading" id="navLabel">STUDENT WORKSPACE</p>
+
+      <!-- STUDENT NAVIGATION -->
+      <nav id="studentNav" class="sidebar-nav">
+        <button class="nav active" data-view="overview">
+          Overview
         </button>
-      </form>
+        <button class="nav" data-view="menu">
+          Weekly Menu
+        </button>
+        <button class="nav" data-view="credits">
+          Meal Credits
+        </button>
+        <button class="nav" data-view="history">
+          Meal History
+        </button>
+      </nav>
 
-      <p class="login-note">
-        Don't have an account? Contact your mess administrator.
-      </p>
-    </div>
-  </main>
+      <!-- ADMIN NAVIGATION -->
+      <nav id="adminNav" class="sidebar-nav hidden">
+        <button class="nav active" data-admin-view="admin">
+          Admin Dashboard
+        </button>
+        <button class="nav" data-admin-view="admin-students">
+          Create Student
+        </button>
+      </nav>
 
-  <footer class="auth-footer">
-    © 2026 MESSMATE26 | Student Project
-  </footer>
-</section>
+      <div class="sidebar-bottom">
+        <button id="logout" class="logout-btn">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="breadcrumb" id="crumb">Overview</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+
+        <div class="topbar-user">
+          <div class="user-avatar" id="topAvatar">M</div>
+          <span id="headerName">User</span>
+          <button id="topLogout" class="secondary-btn">Logout</button>
+        </div>
+      </header>
+
+      <!-- STUDENT OVERVIEW -->
+      <section id="view-overview" class="view active">
+
+        <div class="welcome-banner">
+          <p>STUDENT DASHBOARD</p>
+          <h1 id="welcome">Welcome back!</h1>
+          <p>Manage your weekly meals and mess credits.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Available Meal Credits</h3>
+            <p id="credit">Rs. 0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Cancelled Meals</h3>
+            <p id="cancelled">0 meals</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Remaining Meals</h3>
+            <p id="remaining">21</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="section-heading">
+            <h3>Weekly Meal Snapshot</h3>
+            <span id="weekNumber"></span>
+          </div>
+
+          <p id="weekLabel"></p>
+          <div id="miniWeek" class="mini-week"></div>
+          <p id="miniWeekCaption"></p>
+        </div>
+
+        <div class="content-card">
+          <h3>Next Upcoming Meal</h3>
+          <h2 id="nextTitle">Loading...</h2>
+          <p id="nextMeta"></p>
+          <p id="nextStatus"></p>
+        </div>
+
+      </section>
+
+      <!-- WEEKLY MENU -->
+      <section id="view-menu" class="view">
+
+        <div class="welcome-banner">
+          <h1>Weekly Menu</h1>
+          <p>Cancel eligible meals before the three-hour cutoff.</p>
+        </div>
+
+        <div class="content-card">
+          <div class="section-heading">
+            <h3>Menu Schedule</h3>
+            <span id="menuWeekLabel"></span>
+          </div>
+
+          <div id="weeklyMenu"></div>
+        </div>
+
+      </section>
+
+      <!-- MEAL CREDITS -->
+      <section id="view-credits" class="view">
+
+        <div class="welcome-banner">
+          <h1>Meal Credits</h1>
+          <p>Your credits from cancelled meals.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Available Credits</h3>
+            <p id="creditLarge">Rs. 0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Cancelled Meals</h3>
+            <p id="historyCount">0 meals</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Credit Details</h3>
+          <p id="historyCredit">Rs. 0</p>
+          <div id="creditRows"></div>
+        </div>
+
+      </section>
+
+      <!-- MEAL HISTORY -->
+      <section id="view-history" class="view">
+
+        <div class="welcome-banner">
+          <h1>Meal History</h1>
+          <p>Your cancelled meals for the current menu week.</p>
+        </div>
+
+        <div class="content-card">
+          <div class="section-heading">
+            <h3>Cancellation Records</h3>
+          </div>
+
+          <div id="historyRows"></div>
+        </div>
+
+      </section>
+
+      <!-- ADMIN DASHBOARD -->
+      <section id="view-admin" class="view">
+
+        <div class="admin-banner">
+          <p>ADMIN WORKSPACE</p>
+          <h1>Welcome, Administrator</h1>
+          <p>Manage student accounts for MESSMATE26.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Account Role</h3>
+            <p>Administrator</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Account ID</h3>
+            <p id="adminAccountId">Admin</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Student Account Management</h3>
+          <p>Create student login credentials and share them privately.</p>
+
+          <button class="primary-btn"
+                  data-admin-goto="admin-students">
+            CREATE STUDENT ACCOUNT
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ADMIN CREATE STUDENT -->
+      <section id="view-admin-students" class="view">
+
+        <div class="welcome-banner">
+          <h1>Create Student Account</h1>
+          <p>Only administrators can create student accounts.</p>
+        </div>
+
+        <div class="content-card">
+          <form id="createStudentForm" class="admin-form">
+
+            <div class="form-group">
+              <label for="newStudentId">Student ID</label>
+              <input type="text"
+                     id="newStudentId"
+                     placeholder="Example: 2026-NUST-001"
+                     required>
+            </div>
+
+            <div class="form-group">
+              <label for="newStudentName">Student Name</label>
+              <input type="text"
+                     id="newStudentName"
+                     placeholder="Enter full name"
+                     required>
+            </div>
+
+            <div class="form-group">
+              <label for="newStudentPassword">Temporary Password</label>
+              <input type="password"
+                     id="newStudentPassword"
+                     placeholder="Minimum 8 characters"
+                     minlength="8"
+                     required>
+            </div>
+
+            <p id="adminError" class="error-message"></p>
+
+            <p id="adminSuccess"
+               class="form-message hidden"></p>
+
+            <button type="submit" class="primary-btn">
+              CREATE STUDENT
+            </button>
+
+          </form>
+        </div>
+
+      </section>
+
+      <footer class="app-footer">
+        © 2026 MESSMATE26 | Student Mess Management System
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
