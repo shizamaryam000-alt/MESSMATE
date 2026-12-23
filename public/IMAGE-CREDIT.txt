@@ -1,4 +1,14 @@
-Login background image: “Nust h12.jpg” by Saarahmmad, Wikimedia Commons, CC BY-SA 4.0.
-Source and license: https://commons.wikimedia.org/wiki/File:Nust_h12.jpg
-The photo is loaded from Wikimedia's upload server and requires internet access.
+LOGIN BACKGROUND PHOTO
+
+Primary photograph: “Nust.jpg” by M. Imran majeed, showing the NUST campus in Islamabad.
+Source: https://commons.wikimedia.org/wiki/File:Nust.jpg
+License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0).
+License text: https://creativecommons.org/licenses/by-sa/3.0/
+
+Fallback photograph: “NUST MainOffice.png” by Knowfahad, showing the NUST Main Office at H-12 Campus, Islamabad.
+Source: https://commons.wikimedia.org/wiki/File:NUST_MainOffice.png
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+License text: https://creativecommons.org/licenses/by-sa/4.0/
+
+The login background loads from Wikimedia Commons and requires an internet connection.
 MESSMATE26 is an independent student project and is not an official NUST service.
