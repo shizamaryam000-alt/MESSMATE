@@ -146,7 +146,7 @@ class MessLink {
     }
 
     string state(const User& u, const string& token) {
-        auto rows = db.query("SELECT day,meal FROM cancellations WHERE user_id=?", {u.getId()});
+        auto rows = db.query("SELECT meal_date,meal FROM cancellation_records WHERE user_id=?", {u.getId()});
         string keys;
         for (auto& r : rows) keys += (keys.empty() ? "" : ",") + string("\"") + r[0] + "-" + r[1] + "\"";
         return "{\"ok\":true,\"token\":\"" + token + "\",\"id\":\"" + esc(u.getId()) + "\",\"name\":\"" +
@@ -154,35 +154,40 @@ class MessLink {
                to_string(rows.size() * REFUND_PER_MEAL) + ",\"cancelled\":[" + keys + "]}";
     }
 
-    static void parseKey(const string& key, int& day, int& meal) {
-        if (sscanf(key.c_str(), "%d-%d", &day, &meal) != 2 || day < 0 || day > 6 || meal < 0 || meal > 2)
-            throw invalid_argument("Invalid meal.");
+    static void parseKey(const string& key, string& mealDate, int& meal) {
+        int y=0,mo=0,d=0;
+        if (sscanf(key.c_str(), "%4d-%2d-%2d-%d", &y, &mo, &d, &meal) != 4 || mo < 1 || mo > 12 || d < 1 || d > 31 || meal < 0 || meal > 2)
+            throw invalid_argument("Invalid meal date.");
+        tm t = {}; t.tm_year=y-1900; t.tm_mon=mo-1; t.tm_mday=d; t.tm_isdst=-1;
+        mktime(&t);
+        if (t.tm_year!=y-1900 || t.tm_mon!=mo-1 || t.tm_mday!=d) throw invalid_argument("Invalid meal date.");
+        char buf[11]; snprintf(buf,sizeof(buf),"%04d-%02d-%02d",y,mo,d); mealDate=buf;
     }
-    static bool isClosed(int day, int meal) {   // week starts Monday 14 Dec 2026
-        tm t = {};
-        t.tm_year = 2026 - 1900; t.tm_mon = 11; t.tm_mday = 14 + day;
-        t.tm_hour = MEAL_HOURS[meal]; t.tm_isdst = -1;
-        return time(nullptr) > mktime(&t) - CUTOFF_HOURS * 3600;
+    static bool isClosed(const string& mealDate, int meal) {
+        int y=0,mo=0,d=0; sscanf(mealDate.c_str(), "%4d-%2d-%2d", &y, &mo, &d);
+        tm t = {}; t.tm_year=y-1900; t.tm_mon=mo-1; t.tm_mday=d;
+        t.tm_hour=MEAL_HOURS[meal]; t.tm_isdst=-1;
+        return time(nullptr) >= mktime(&t) - CUTOFF_HOURS * 3600;
     }
 
     string change(const string& token, const string& key, bool cancel) {
         lock_guard<mutex> lk(lockObj);
         auto u = userFor(token);
         if (u->role() != "student") throw runtime_error("Only students can change meals.");
-        int d, m;
-        parseKey(key, d, m);
-        if (isClosed(d, m)) throw runtime_error("Too late: this meal closes 3 hours before it starts.");
-        vector<string> p = {u->getId(), to_string(d), to_string(m)};
-        db.query(cancel ? "INSERT OR IGNORE INTO cancellations(user_id,day,meal) VALUES(?,?,?)"
-                        : "DELETE FROM cancellations WHERE user_id=? AND day=? AND meal=?", p);
+        string mealDate; int m;
+        parseKey(key, mealDate, m);
+        if (isClosed(mealDate, m)) throw runtime_error("Too late: this meal closes 3 hours before it starts.");
+        vector<string> p = {u->getId(), mealDate, to_string(m)};
+        db.query(cancel ? "INSERT OR IGNORE INTO cancellation_records(user_id,meal_date,meal) VALUES(?,?,?)"
+                        : "DELETE FROM cancellation_records WHERE user_id=? AND meal_date=? AND meal=?", p);
         return state(*u, token);
     }
 
 public:
     MessLink() : db(getenv("DB_PATH") ? getenv("DB_PATH") : "messlink.db") {
         db.query("CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, name TEXT, role TEXT, salt TEXT, hash TEXT)");
-        db.query("CREATE TABLE IF NOT EXISTS cancellations(user_id TEXT, day INTEGER, meal INTEGER, "
-                 "PRIMARY KEY(user_id,day,meal))");
+        db.query("CREATE TABLE IF NOT EXISTS cancellation_records(user_id TEXT, meal_date TEXT, meal INTEGER, "
+                 "PRIMARY KEY(user_id,meal_date,meal))");
         if (db.query("SELECT id FROM users").empty()) {
             addUser("student.demo", "Demo Student", "student", "messmate123");
             addUser("staff.demo", "Demo Staff", "staff", "staff123");
