@@ -174,3 +174,25 @@ button{cursor:pointer}
  .qalam-card{max-width:490px;justify-self:auto}
  .qalam-page-caption{margin-top:0}
 }
+
+
+/* Admin account management */
+.admin-welcome{display:flex;align-items:center;gap:16px;padding:20px 22px;background:#fff;border:1px solid #dfe5eb;margin-bottom:20px}
+.admin-symbol{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#eaf2f8;color:#1765a5;font:800 20px Manrope,sans-serif}
+.admin-welcome b{font:700 16px Manrope,sans-serif;color:#2e465e}
+.admin-welcome p{margin:4px 0 0;color:#758291;font-size:13px;line-height:1.6}
+.admin-card{max-width:760px;padding:25px 28px;background:#fff;border:1px solid #dfe5eb}
+.admin-card h2{font:700 21px Manrope,sans-serif;color:#2e465e;margin:0 0 7px}
+.admin-card>p{font-size:13px;color:#758291;line-height:1.6;margin:0 0 22px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admin-form .field{display:grid;gap:7px}
+.admin-form .field:first-child{grid-column:1/-1}
+.admin-form label{font-size:13px;font-weight:700;color:#465564}
+.admin-form input{width:100%;height:46px;border:1px solid #cfd6de;border-radius:3px;padding:0 12px;outline:none}
+.admin-form input:focus{border-color:#4384ba;box-shadow:0 0 0 3px rgba(31,111,177,.12)}
+.admin-form .error{grid-column:1/-1;margin:0;min-height:0}
+.admin-form .primary{grid-column:1/-1;justify-self:start;padding:0 20px;height:46px;border:0;border-radius:3px;background:#1768a8;color:#fff;font-weight:700}
+.admin-success{margin-top:16px;padding:13px 15px;background:#edf7f1;border:1px solid #c8e3d2;color:#286447;font-size:13px}
+.admin-note{max-width:760px;margin-top:18px;padding:14px 16px;background:#fffaf0;border:1px solid #eadfc9;color:#806b49;font-size:12px;line-height:1.6}
+.admin-login-note{margin-bottom:0!important}
+@media(max-width:700px){.admin-card{padding:20px 16px}.admin-form{grid-template-columns:1fr}.admin-form .field:first-child{grid-column:auto}.admin-form .error,.admin-form .primary{grid-column:auto}.admin-form .primary{width:100%}}
