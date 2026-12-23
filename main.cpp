@@ -15,7 +15,7 @@
 #include <vector>
 using namespace std;
 
-const int REFUND_PER_MEAL = 50;          // demo amount, needs mess approval
+const int MEAL_CREDITS[3] = {167, 200, 301}; // breakfast, lunch, dinner (estimated split)
 const int CUTOFF_HOURS = 3;
 const int MEAL_HOURS[3] = {7, 12, 19};   // breakfast, lunch, dinner
 
@@ -148,10 +148,15 @@ class MessLink {
     string state(const User& u, const string& token) {
         auto rows = db.query("SELECT meal_date,meal FROM cancellation_records WHERE user_id=?", {u.getId()});
         string keys;
-        for (auto& r : rows) keys += (keys.empty() ? "" : ",") + string("\"") + r[0] + "-" + r[1] + "\"";
+        int totalRefund = 0;
+        for (auto& r : rows) {
+            keys += (keys.empty() ? "" : ",") + string("\"") + r[0] + "-" + r[1] + "\"";
+            int meal = stoi(r[1]);
+            if (meal >= 0 && meal < 3) totalRefund += MEAL_CREDITS[meal];
+        }
         return "{\"ok\":true,\"token\":\"" + token + "\",\"id\":\"" + esc(u.getId()) + "\",\"name\":\"" +
                esc(u.getName()) + "\",\"role\":\"" + u.role() + "\",\"refund\":" +
-               to_string(rows.size() * REFUND_PER_MEAL) + ",\"cancelled\":[" + keys + "]}";
+               to_string(totalRefund) + ",\"cancelled\":[" + keys + "]}";
     }
 
     static void parseKey(const string& key, string& mealDate, int& meal) {
