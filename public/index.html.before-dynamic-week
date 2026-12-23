@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <title>MESSMATE26 | NUST Student Mess Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div id="auth" class="landing qalam-login">
+  <header class="qalam-topbar">
+    <div class="qalam-top-inner">
+      <div class="qalam-mark">MM</div>
+      <div class="qalam-university">
+        <strong>MESSMATE26</strong>
+        <span>CAMPUS MESS MANAGEMENT PORTAL</span>
+      </div>
+      <div class="qalam-top-right">STUDENT SERVICES <span class="top-dot"></span> H-12, ISLAMABAD</div>
+    </div>
+  </header>
+
+  <main class="qalam-main">
+    <!-- Add this block immediately BEFORE <section class="qalam-card" ...> inside .qalam-main -->
+<section class="campus-hero" aria-label="NUST H-12 campus photograph">
+  <div class="campus-hero-shade"></div>
+  <div class="campus-hero-copy">
+    <span class="campus-eyebrow">H-12 CAMPUS · ISLAMABAD</span>
+    <h2>Your campus.<br>One smarter mess.</h2>
+    <p>Manage your weekly meals, cancellations and demo meal credits in one place.</p>
+    <span class="campus-caption">National University of Sciences &amp; Technology · H-12</span>
+  </div>
+</section>
+    <section class="qalam-card" aria-label="Student login">
+      <div class="qalam-logo">MM</div>
+      <div class="qalam-card-brand">MESSMATE<span>26</span></div>
+      <h1 id="authTitle">Welcome to MessMate26</h1>
+      <p class="qalam-subtitle" id="authSub">Campus Mess Management Portal</p>
+      <div class="qalam-rule"></div>
+      <form id="authForm">
+        <div id="nameWrap" class="field hidden">
+          <label for="name">Full name</label>
+          <input id="name" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="studentId">Username / Student ID</label>
+          <input id="studentId" required placeholder="Enter your student ID" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" required placeholder="Enter your password" autocomplete="current-password">
+        </div>
+        <p class="error" id="authError" role="alert"></p>
+        <button class="primary wide" id="authSubmit" type="submit">Log in <span>→</span></button>
+      </form>
+      <p class="switch"><span id="switchLabel">New to MessMate26?</span> <button id="switchMode" type="button">Create account</button></p>
+      <div class="demo">
+        <div class="demo-icon">i</div>
+        <div><b>Demo student account</b><br><code>student.demo</code> &nbsp; / &nbsp; <code>messmate123</code></div>
+      </div>
+      <p class="disclaimer">Independent student project prototype. Not an official NUST service. Demo cancellation values are illustrative and are not confirmed mess policy.</p>
+    </section>
+    <div class="qalam-page-caption">MESSMATE26 <span>•</span> A STUDENT PROJECT PROTOTYPE</div>
+  </main>
+</div>
+
+<div id="shell" class="shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><i>MM</i><span class="brandname">MESSMATE<span>26</span></span></div>
+    <small class="navlabel">STUDENT WORKSPACE</small>
+    <nav>
+      <button class="nav active" data-view="overview">▦　Overview</button>
+      <button class="nav" data-view="menu">▤　Weekly menu</button>
+      <button class="nav" data-view="credits">◈　Meal credits</button>
+      <button class="nav" data-view="history">◷　Meal history</button>
+    </nav>
+    <div class="sidebottom">
+      <div class="help"><b>✦ Need help?</b><p>For policy or refund questions, contact your mess administration.</p></div>
+      <button class="user" id="logout"><i id="sideAvatar">S</i><span><b id="sideName">Student</b><small id="sideId">Student account</small></span>↗</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header><button id="mobileMenu" class="mobilemenu">☰</button><div>MESSMATE26　/　<b id="crumb">Overview</b></div><div class="right"><span class="online">● System online</span><button id="topLogout">↗</button><i class="avatar" id="topAvatar">S</i></div></header>
+    <div class="content">
+      <section class="view active" id="view-overview">
+        <div class="heading"><div><small>YOUR STUDENT DASHBOARD</small><h1 id="welcome">Welcome back.</h1><p>Here’s what’s happening with your mess meals this week.</p></div><button class="outline" data-goto="menu">View weekly menu →</button></div>
+        <div class="stats">
+          <article class="stat"><span>Meal credit balance　◈</span><strong id="credit">Rs. 0</strong><small>Based on eligible cancellations</small></article>
+          <article class="stat"><span>Meals cancelled　↗</span><strong id="cancelled">0</strong><small>This menu week</small></article>
+          <article class="stat"><span>Meals not cancelled　▤</span><strong id="remaining">21</strong><small>Across breakfast, lunch & dinner</small></article>
+        </div>
+        <div class="section"><div><h2>Your meal plan</h2><p>Manage your attendance before the cancellation cutoff.</p></div><button data-goto="menu">See all meals →</button></div>
+        <div class="next"><div><small>UP NEXT</small><h3 id="nextTitle">Your weekly meals</h3><p id="nextMeta">Choose a meal from the menu.</p></div><b id="nextStatus">● Ready to manage</b><button class="light" data-goto="menu">Manage meals →</button></div>
+        <div class="section"><div><h2>Weekly overview</h2><p>Cancelled meal snapshot for 14–20 December 2026.</p></div><label>WEEK 51 · 2026</label></div>
+        <div class="miniweek" id="miniWeek"></div>
+        <div class="notice"><b>i</b><div><strong>Demo cancellation policy</strong><p>Meals close 3 hours before their scheduled start. Each eligible cancellation adds Rs. 50 in demo credit. These are placeholders, not confirmed NUST policy.</p></div></div>
+      </section>
+      <section class="view" id="view-menu"><div class="heading"><div><small>MEAL PLANNER</small><h1>Weekly menu</h1><p>Cancel a meal before its cutoff. Restore it any time before the same cutoff.</p></div><label>14–20 DEC 2026</label></div><div class="legend">● Available　 <span>● Cancelled</span>　 <i>● Cutoff passed</i></div><div class="weekmenu" id="weeklyMenu"></div><p class="footnote">Menu items are sample entries for the project demonstration. Replace them with the approved weekly mess menu.</p></section>
+      <section class="view" id="view-credits"><div class="heading"><div><small>YOUR SAVINGS</small><h1>Meal credits</h1><p>Track the demo credit generated by eligible cancellations.</p></div></div><div class="creditHero"><div><small>CURRENT DEMO CREDIT</small><strong id="creditLarge">Rs. 0</strong><p>Calculated at Rs. 50 per cancelled meal.</p></div><span>◈</span></div><div class="section"><div><h2>Credit breakdown</h2><p>Illustrative amounts until approved by mess administration.</p></div></div><div class="table"><div class="tablehead"><span>MEAL</span><span>DATE</span><span>CREDIT</span></div><div id="creditRows"></div></div></section>
+      <section class="view" id="view-history"><div class="heading"><div><small>YOUR ACTIVITY</small><h1>Meal history</h1><p>Your cancelled meals for this menu week.</p></div></div><div class="historyStats"><div><small>CANCELLED THIS WEEK</small><strong id="historyCount">0 meals</strong></div><div><small>DEMO CREDIT EARNED</small><strong id="historyCredit">Rs. 0</strong></div></div><div class="table"><div class="tablehead"><span>MEAL</span><span>DATE</span><span>STATUS</span></div><div id="historyRows"></div></div></section>
+      <footer>© 2026 MESSMATE26 · Independent student project prototype <span>Built for a smarter mess experience</span></footer>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
