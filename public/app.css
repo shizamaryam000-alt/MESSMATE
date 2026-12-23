@@ -3,7 +3,9 @@
    MESSMATE26 - COMPLETE STYLESHEET
    NUST AMS INSPIRED LOGIN DESIGN
 ========================================== */
-
+.hidden {
+  display: none !important;
+}
 :root {
   --primary: #1479c9;
   --primary-dark: #102b50;
