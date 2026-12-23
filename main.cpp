@@ -196,6 +196,9 @@ public:
         if (db.query("SELECT id FROM users").empty()) {
             addUser("student.demo", "Demo Student", "student", "messmate123");
             addUser("staff.demo", "Demo Staff", "staff", "staff123");
+        }
+        // Ensure an admin account exists even when the database already has students.
+        if (db.query("SELECT id FROM users WHERE id=?", {"admin.demo"}).empty()) {
             addUser("admin.demo", "Demo Admin", "admin", "admin123");
         }
     }
@@ -209,20 +212,26 @@ public:
         return state(*makeUser(id, r[0][0], r[0][1]), token);
     }
 
-    string registerStudent(const string& id, const string& name, const string& pw) {
-        {
-            lock_guard<mutex> lk(lockObj);
-            if (id.size() < 3 || id.size() > 30) throw runtime_error("Student ID must be 3 to 30 characters.");
-            for (char c : id)
-                if (!isalnum((unsigned char)c) && c != '.' && c != '_')
-                    throw runtime_error("Student ID can use letters, numbers, dot and underscore only.");
-            if (name.empty() || name.size() > 60) throw runtime_error("Please enter your name.");
-            if (pw.size() < 6) throw runtime_error("Password must be at least 6 characters.");
-            if (!db.query("SELECT id FROM users WHERE id=?", {id}).empty())
-                throw runtime_error("That student ID is already registered.");
-            addUser(id, name, "student", pw);
-        }
-        return login(id, pw);
+    string createStudent(const string& token, const string& id, const string& name, const string& pw) {
+        lock_guard<mutex> lk(lockObj);
+        auto creator = userFor(token);
+        if (creator->role() != "admin")
+            throw runtime_error("Only an admin can create student accounts.");
+
+        if (id.size() < 3 || id.size() > 30)
+            throw runtime_error("Student ID must be 3 to 30 characters.");
+        for (char c : id)
+            if (!isalnum((unsigned char)c) && c != '.' && c != '_' && c != '-')
+                throw runtime_error("Student ID can use letters, numbers, dot, underscore and hyphen only.");
+        if (name.empty() || name.size() > 60)
+            throw runtime_error("Please enter the student's name.");
+        if (pw.size() < 8)
+            throw runtime_error("Temporary password must be at least 8 characters.");
+        if (!db.query("SELECT id FROM users WHERE id=?", {id}).empty())
+            throw runtime_error("That student ID already exists.");
+
+        addUser(id, name, "student", pw);
+        return "{\\"ok\\":true,\\"message\\":\\"Student account created.\\",\\"id\\":\\"" + esc(id) + "\\"}";
     }
 
     string cancel(const string& token, const string& key) { return change(token, key, true); }
@@ -252,8 +261,17 @@ int main(int argc, char** argv) {
     };
     svr.Post("/api/login", [&](const httplib::Request& q, httplib::Response& r) {
         run(r, [&] { return mess.login(field(q.body, "id"), field(q.body, "password")); }); });
-    svr.Post("/api/register", [&](const httplib::Request& q, httplib::Response& r) {
-        run(r, [&] { return mess.registerStudent(field(q.body, "id"), field(q.body, "name"), field(q.body, "password")); }); });
+    // Self-registration is disabled: student accounts are created by an admin.
+    svr.Post("/api/register", [&](const httplib::Request&, httplib::Response& r) {
+        r.status = 403;
+        r.set_content("{\\"ok\\":false,\\"error\\":\\"Self-registration is disabled. Please contact the mess admin.\\"}", "application/json");
+    });
+    svr.Post("/api/admin/create-student", [&](const httplib::Request& q, httplib::Response& r) {
+        run(r, [&] {
+            return mess.createStudent(field(q.body, "token"), field(q.body, "id"),
+                                      field(q.body, "name"), field(q.body, "password"));
+        });
+    });
     svr.Post("/api/cancel", [&](const httplib::Request& q, httplib::Response& r) {
         run(r, [&] { return mess.cancel(field(q.body, "token"), field(q.body, "key")); }); });
     svr.Post("/api/restore", [&](const httplib::Request& q, httplib::Response& r) {
