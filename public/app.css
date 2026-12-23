@@ -1,5 +1,5 @@
 
-/* MESSMATE26 — Qalam-inspired portal layout (independent design; no NUST branding/assets) */
+/* MESSMATE26 — independent student project with a NUST H-12 campus photo */
 :root{
  --mm-blue:#1765a5;--mm-blue-dark:#124f85;--mm-blue-deep:#123f68;
  --mm-bg:#f1f2f5;--mm-text:#303b48;--mm-muted:#6d7885;--mm-line:#d9dfe6;
@@ -151,10 +151,12 @@ button{cursor:pointer}
 }
 .campus-hero{
   position:relative;isolation:isolate;overflow:hidden;min-height:570px;height:min(68vh,700px);
-  border-radius:5px;background-image:linear-gradient(135deg,#163b63,#0b2038),url('https://orientation.nust.edu.pk/frame1.png');
+  border-radius:5px;background:#173d60;
   background-size:cover;background-position:center center;box-shadow:0 14px 38px rgba(19,49,76,.18);
 }
-.campus-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,38,67,.08) 12%,rgba(8,34,61,.82) 100%)}
+.campus-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-1}
+.campus-hero-shade{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(9,38,67,.04) 12%,rgba(8,34,61,.78) 100%);pointer-events:none}
+.campus-hero-copy{z-index:1}
 .campus-hero-copy{position:absolute;left:clamp(24px,4vw,54px);right:28px;bottom:42px;color:#fff;max-width:520px}
 .campus-eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;color:#f3d99f;margin-bottom:16px}
 .campus-hero-copy h2{font:800 clamp(34px,4vw,54px)/1.08 Manrope,Arial,sans-serif;letter-spacing:-1.2px;margin:0 0 16px;color:#fff}
@@ -196,3 +198,18 @@ button{cursor:pointer}
 .admin-note{max-width:760px;margin-top:18px;padding:14px 16px;background:#fffaf0;border:1px solid #eadfc9;color:#806b49;font-size:12px;line-height:1.6}
 .admin-login-note{margin-bottom:0!important}
 @media(max-width:700px){.admin-card{padding:20px 16px}.admin-form{grid-template-columns:1fr}.admin-form .field:first-child{grid-column:auto}.admin-form .error,.admin-form .primary{grid-column:auto}.admin-form .primary{width:100%}}
+
+/* Explicitly keep exactly one role-appropriate screen visible. */
+.view.hidden{display:none!important}
+.view.active{display:block}
+/* Full-screen NUST H-12 campus photograph behind the complete login interface */
+#auth.landing{position:relative;isolation:isolate;min-height:100vh;background:#071c32 url('https://upload.wikimedia.org/wikipedia/commons/3/3c/Nust_h12.jpg') center/cover fixed no-repeat}
+#auth.landing:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(5,22,40,.66),rgba(7,29,51,.35) 48%,rgba(5,20,38,.68))}
+#auth .qalam-topbar{background:rgba(5,22,40,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.16)}
+#auth .qalam-main{background:transparent;min-height:calc(100vh - 104px)}
+#auth .campus-hero{background:transparent;box-shadow:none;border:0}
+#auth .campus-hero-shade{background:linear-gradient(0deg,rgba(4,18,34,.55),transparent 72%)}
+#auth .qalam-card{background:rgba(255,255,255,.96);backdrop-filter:blur(18px);box-shadow:0 24px 80px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.7);border-radius:12px}
+#auth .qalam-page-caption{color:#fff;text-shadow:0 2px 8px #000}
+.admin-row{grid-template-columns:1fr 1fr 1fr;align-items:center}.admin-actions{display:flex;justify-content:flex-end;gap:8px}.admin-actions button{border:1px solid #cbd9e5;background:#edf5fb;color:#155f98;border-radius:4px;padding:7px 9px;font-size:11px;font-weight:700}.admin-actions button.danger{background:#fff1f1;border-color:#efcaca;color:#a23e3e}.admin-row small{display:block;color:#82909d;font-size:11px}.menu-editor{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}.menu-editor .field:last-of-type{grid-column:1/-1}.menu-editor input,.menu-editor select{height:44px;width:100%;padding:0 12px;border:1px solid #cfd6de;border-radius:4px;background:#fff}.menu-editor .primary{border:0;border-radius:4px;background:#1768a8;color:#fff;padding:12px 18px;font-weight:700;justify-self:start}
+@media(max-width:760px){#auth.landing{background-attachment:scroll}.admin-row{grid-template-columns:1fr;gap:5px}.admin-actions{justify-content:flex-start}.menu-editor{grid-template-columns:1fr}.menu-editor .field:last-of-type{grid-column:auto}}
